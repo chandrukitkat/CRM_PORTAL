@@ -1,0 +1,382 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lead CRM - Leads</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002021",
+                        "surface-container-high": "#222a3d",
+                        "surface-container": "#171f33",
+                        "on-primary": "#4c007d",
+                        "secondary-fixed": "#63f7ff",
+                        "on-secondary-container": "#006c71",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed-variant": "#6a0baa",
+                        "error-container": "#93000a",
+                        "tertiary": "#ffb1c3",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-container": "#00f4fe",
+                        "on-tertiary-container": "#fffdff",
+                        "background": "#0b1326",
+                        "on-tertiary-fixed-variant": "#8f0041",
+                        "surface-tint": "#e0b6ff",
+                        "on-secondary-fixed-variant": "#004f53",
+                        "outline-variant": "#4d4353",
+                        "on-secondary": "#003739",
+                        "surface-dim": "#0b1326",
+                        "primary": "#e0b6ff",
+                        "secondary-fixed-dim": "#00dce5",
+                        "on-primary-container": "#fffdff",
+                        "tertiary-fixed-dim": "#ffb1c3",
+                        "on-primary-fixed": "#2e004e",
+                        "surface-variant": "#2d3449",
+                        "inverse-on-surface": "#283044",
+                        "on-surface-variant": "#d0c2d5",
+                        "on-tertiary": "#66002c",
+                        "outline": "#998d9e",
+                        "primary-container": "#9d4edd",
+                        "surface": "#0b1326",
+                        "on-surface": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "tertiary-fixed": "#ffd9e0",
+                        "primary-fixed-dim": "#e0b6ff",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-container": "#e5006d",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#8433c4",
+                        "on-background": "#dae2fd",
+                        "secondary": "#e6feff",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#f2daff",
+                        "on-tertiary-fixed": "#3f0019"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap": "12px",
+                        "unit": "8px",
+                        "container-margin": "32px",
+                        "card-padding": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 244, 254, 0.3); /* Secondary Cyan */
+            border-left: 1px solid rgba(0, 244, 254, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(157, 78, 221, 0.2);
+        }
+        
+        .status-stripe-new { border-left: 4px solid #63f7ff; }
+        .status-stripe-contacted { border-left: 4px solid #e0b6ff; }
+        .status-stripe-qualified { border-left: 4px solid #00f4fe; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e0b6ff 0%, #9d4edd 100%);
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        .bg-gradient-3d {
+            background: radial-gradient(circle at 20% 30%, rgba(157, 78, 221, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(0, 244, 254, 0.1) 0%, transparent 40%);
+            background-color: #0b1326;
+        }
+
+        /* Abstract geometric shapes for background */
+        .bg-shape-1 {
+            position: fixed; top: -10%; left: -5%; width: 40vw; height: 40vw;
+            border-radius: 50%; background: radial-gradient(circle, rgba(157, 78, 221, 0.1) 0%, transparent 70%);
+            filter: blur(60px); z-index: -1; pointer-events: none;
+        }
+        .bg-shape-2 {
+            position: fixed; bottom: -10%; right: -5%; width: 50vw; height: 50vw;
+            border-radius: 50%; background: radial-gradient(circle, rgba(0, 244, 254, 0.05) 0%, transparent 70%);
+            filter: blur(80px); z-index: -1; pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden bg-gradient-3d">
+<div class="bg-shape-1"></div>
+<div class="bg-shape-2"></div>
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container/10 dark:bg-surface-container/10 backdrop-blur-xl border-r border-white/10 shadow-xl shadow-primary/5 flex flex-col h-full py-8 px-4 z-40 hidden md:flex">
+<div class="mb-8 px-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md font-bold">
+                SC
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary text-xl">Sales Command</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-xs">Lead Gen v2.0</p>
+</div>
+</div>
+<button class="mb-8 w-full py-3 rounded-lg btn-primary text-on-primary font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Lead
+        </button>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary-container font-bold border-l-4 border-secondary-fixed bg-white/5 backdrop-blur-2xl font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+                Leads
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">filter_alt</span>
+                Pipeline
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-2 pt-4 border-t border-white/10">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen pb-12">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-50 bg-surface-container-low/10 dark:bg-surface-container-low/10 backdrop-blur-md border-b border-white/5 shadow-sm flex justify-between items-center h-16 px-8">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-64 md:w-96 focus-within:ring-2 focus-within:ring-secondary-container rounded-lg transition-shadow">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full bg-white/5 border border-white/10 text-on-surface rounded-lg py-2 pl-10 pr-4 placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary-container font-body-md text-body-md transition-colors bg-surface-dim" placeholder="Search leads..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<button class="hidden md:flex btn-primary px-4 py-2 rounded-lg text-on-primary font-bold text-sm shadow-md hover:scale-105 transition-transform items-center gap-2">
+                    Add Lead
+                </button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+<img alt="Executive Profile" class="w-full h-full object-cover" data-alt="A detailed profile picture of a professional executive with a confident smile, wearing a dark blazer, set against a soft blurred office background with cool cyan and purple ambient lighting, high quality, 8k." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzP9urVLtCcIycYfp05rUpsGwZg40BJfFIzZ3B2hrWAadf3OG7YW7GueIDhrS2y9SxGGfUTzB8dpIW2PhWf9RKuWci_yfj9nECnPASI3Vv-CsQ-6MaPNDFt0QtWEG5M8vnPbH1E9Egn80WSgBvbuQj9fB0gPtNDdpT_9AMMO8FQ_gTqym_yUgdTjVo-96K5qLfY7O8qW-PaH69843UZX0na7gR-sQLyJ1uDK1WAuJB_CTYBstOEGEp">
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-4 md:px-container-margin max-w-7xl mx-auto">
+<!-- Header & Filters -->
+<div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Lead Hub</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Manage and track your high-value prospects.</p>
+</div>
+<div class="flex flex-wrap gap-3 w-full md:w-auto">
+<!-- Glassy Filter Selects -->
+<div class="relative group">
+<select class="appearance-none bg-surface-container/20 border border-white/10 text-on-surface rounded-lg py-2 pl-4 pr-10 focus:outline-none focus:border-secondary-container backdrop-blur-md font-data-mono text-data-mono cursor-pointer hover:bg-white/10 transition-colors">
+<option value="all">All Status</option>
+<option value="new">New</option>
+<option value="contacted">Contacted</option>
+<option value="qualified">Qualified</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant group-hover:text-secondary-fixed transition-colors">expand_more</span>
+</div>
+<div class="relative group">
+<select class="appearance-none bg-surface-container/20 border border-white/10 text-on-surface rounded-lg py-2 pl-4 pr-10 focus:outline-none focus:border-secondary-container backdrop-blur-md font-data-mono text-data-mono cursor-pointer hover:bg-white/10 transition-colors">
+<option value="all">All Sources</option>
+<option value="inbound">Inbound</option>
+<option value="outbound">Outbound</option>
+<option value="referral">Referral</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant group-hover:text-secondary-fixed transition-colors">expand_more</span>
+</div>
+<button class="bg-surface-container/20 border border-white/10 text-on-surface rounded-lg py-2 px-4 hover:bg-white/10 transition-colors flex items-center gap-2 backdrop-blur-md">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span class="font-data-mono text-data-mono">More Filters</span>
+</button>
+</div>
+</div>
+<!-- Leads Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Lead Card 1 -->
+<div class="glass-card rounded-xl p-card-padding status-stripe-new flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary-container"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-secondary-fixed font-headline-md">
+                                A
+                            </div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-lg">Acme Corp</h3>
+<p class="text-on-surface-variant font-data-mono text-data-mono text-xs">Elena Rodriguez</p>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-white/5">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-on-surface-variant text-xs mb-1">Estimated Value</p>
+<p class="font-data-mono text-data-mono text-primary text-lg">$125,000</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-fixed/20 text-secondary-fixed border border-secondary-fixed/30 backdrop-blur-sm">
+                                New
+                            </span>
+</div>
+</div>
+</div>
+<!-- Lead Card 2 -->
+<div class="glass-card rounded-xl p-card-padding status-stripe-contacted flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary-container"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 overflow-hidden">
+<img alt="Company Logo" class="w-full h-full object-cover" data-alt="A minimalist tech company logo featuring a sleek geometric 'G' in vibrant neon cyan and purple gradients on a dark background, high resolution, 3d render style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ5kuH1mzY0PFd20M7WRJO5e_E30C2tTDJsOzh2v0Ew5aC0DSH-oDDyuQBkkTNxGP7U7nzgTTglbuE_aPdVuWC4hsaneDV1v22UawkxH3DUjttTNfkCqK_Sq7_h_D4maAvSOIi2SijAjB-_CIRYR0xEcZZFZT2hU81_qPkiKIDDvNXfberMpxUR5I4TBx6EkixV86QiahCDgoQZiiZVX005IO9lsaF2GEdHHgNVFwYnrJ_R2djhseO">
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-lg">Globex Inc.</h3>
+<p class="text-on-surface-variant font-data-mono text-data-mono text-xs">Marcus Johnson</p>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-white/5">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-on-surface-variant text-xs mb-1">Estimated Value</p>
+<p class="font-data-mono text-data-mono text-primary text-lg">$85,500</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-primary border border-primary/30 backdrop-blur-sm">
+                                Contacted
+                            </span>
+</div>
+</div>
+</div>
+<!-- Lead Card 3 -->
+<div class="glass-card rounded-xl p-card-padding status-stripe-qualified flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary-container"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-secondary-container font-headline-md">
+                                S
+                            </div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-lg">Stark Industries</h3>
+<p class="text-on-surface-variant font-data-mono text-data-mono text-xs">Tony S.</p>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-white/5">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-on-surface-variant text-xs mb-1">Estimated Value</p>
+<p class="font-data-mono text-data-mono text-secondary-container text-lg">$4.5M</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container/20 text-secondary-container border border-secondary-container/30 backdrop-blur-sm">
+                                Qualified
+                            </span>
+</div>
+</div>
+</div>
+<!-- Lead Card 4 -->
+<div class="glass-card rounded-xl p-card-padding status-stripe-new flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary-container"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-secondary-fixed font-headline-md">
+                                W
+                            </div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-lg">Wayne Ent.</h3>
+<p class="text-on-surface-variant font-data-mono text-data-mono text-xs">Bruce W.</p>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-white/5">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-on-surface-variant text-xs mb-1">Estimated Value</p>
+<p class="font-data-mono text-data-mono text-primary text-lg">$950,000</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-fixed/20 text-secondary-fixed border border-secondary-fixed/30 backdrop-blur-sm">
+                                New
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="mt-8 flex justify-center">
+<button class="px-6 py-2 rounded-lg border border-white/20 text-on-surface hover:bg-white/10 transition-colors backdrop-blur-sm font-label-caps text-label-caps">
+                    Load More Leads
+                </button>
+</div>
+</div>
+</main>
+</body></html>

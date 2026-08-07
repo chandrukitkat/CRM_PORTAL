@@ -1,0 +1,471 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lead CRM - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#002021",
+                      "surface-container-high": "#222a3d",
+                      "surface-container": "#171f33",
+                      "on-primary": "#4c007d",
+                      "secondary-fixed": "#63f7ff",
+                      "on-secondary-container": "#006c71",
+                      "surface-bright": "#31394d",
+                      "on-primary-fixed-variant": "#6a0baa",
+                      "error-container": "#93000a",
+                      "tertiary": "#ffb1c3",
+                      "on-error": "#690005",
+                      "inverse-surface": "#dae2fd",
+                      "secondary-container": "#00f4fe",
+                      "on-tertiary-container": "#fffdff",
+                      "background": "#0b1326",
+                      "on-tertiary-fixed-variant": "#8f0041",
+                      "surface-tint": "#e0b6ff",
+                      "on-secondary-fixed-variant": "#004f53",
+                      "outline-variant": "#4d4353",
+                      "on-secondary": "#003739",
+                      "surface-dim": "#0b1326",
+                      "primary": "#e0b6ff",
+                      "secondary-fixed-dim": "#00dce5",
+                      "on-primary-container": "#fffdff",
+                      "tertiary-fixed-dim": "#ffb1c3",
+                      "on-primary-fixed": "#2e004e",
+                      "surface-variant": "#2d3449",
+                      "inverse-on-surface": "#283044",
+                      "on-surface-variant": "#d0c2d5",
+                      "on-tertiary": "#66002c",
+                      "outline": "#998d9e",
+                      "primary-container": "#9d4edd",
+                      "surface": "#0b1326",
+                      "on-surface": "#dae2fd",
+                      "surface-container-lowest": "#060e20",
+                      "tertiary-fixed": "#ffd9e0",
+                      "primary-fixed-dim": "#e0b6ff",
+                      "surface-container-low": "#131b2e",
+                      "surface-container-highest": "#2d3449",
+                      "tertiary-container": "#e5006d",
+                      "error": "#ffb4ab",
+                      "inverse-primary": "#8433c4",
+                      "on-background": "#dae2fd",
+                      "secondary": "#e6feff",
+                      "on-error-container": "#ffdad6",
+                      "primary-fixed": "#f2daff",
+                      "on-tertiary-fixed": "#3f0019"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-gap": "12px",
+                      "unit": "8px",
+                      "container-margin": "32px",
+                      "card-padding": "20px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Base glass styling for reusable application */
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-top: 1px solid rgba(99, 247, 255, 0.2); /* Rim light cyan */
+            border-left: 1px solid rgba(99, 247, 255, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: scale(1.02);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            box-shadow: 0 12px 40px 0 rgba(99, 247, 255, 0.15); /* Subtle cyan glow on hover */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden relative">
+<!-- Ambient Background Layer -->
+<div class="fixed inset-0 z-[-1] bg-cover bg-center opacity-30 mix-blend-screen pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAY7YxPrbyi04QnAxEpORnWBjoiuoH2x7KsIpolon3yZqVJ8e8YWTKHD7WkmHc3L47fhD-5rP8OkJStOGDv2P6XGsY7jXwRbWRKBZhrYzW4FS_DOlFVD2dICEx2p8QyWSlTVOUermcEKjIQf_IuNzhEdPUYhzA_ZxKTKW9dUhdb4HgGME1tYHupdVD-TZ2p4wIVxsLQQjCsh-oj7bKSPyeWP-fTILFDs-MKwLh1HeS1rosbrThSGZuj');"></div>
+<div class="fixed inset-0 z-[-1] bg-gradient-to-br from-background via-background/90 to-primary-container/20 pointer-events-none"></div>
+<!-- SideNavBar -->
+<nav class="bg-surface-container/10 dark:bg-surface-container/10 backdrop-blur-xl h-screen w-64 fixed left-0 top-0 border-r border-white/10 shadow-xl shadow-primary/5 flex flex-col h-full py-8 px-4 z-40">
+<!-- Header -->
+<div class="mb-10 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-container to-inverse-primary flex items-center justify-center shadow-[0_0_15px_rgba(224,182,255,0.3)]">
+<span class="material-symbols-outlined text-on-primary font-bold">radar</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Sales Command</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-70 mt-1">Lead Gen v2.0</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-2 mb-8">
+<button class="w-full bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary font-bold py-3 rounded-lg shadow-[0_0_20px_rgba(157,78,221,0.4)] hover:shadow-[0_0_25px_rgba(157,78,221,0.6)] transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Lead
+            </button>
+</div>
+<!-- Main Tabs -->
+<div class="flex-1 space-y-2">
+<!-- Dashboard (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-r-lg text-secondary-container font-bold border-l-4 border-secondary-fixed bg-white/5 backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Dashboard
+            </a>
+<!-- Leads (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-r-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">group</span>
+                Leads
+            </a>
+<!-- Analytics (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-r-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+                Analytics
+            </a>
+<!-- Pipeline (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-r-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">filter_alt</span>
+                Pipeline
+            </a>
+<!-- Settings (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-r-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto space-y-2 pt-8 border-t border-white/5">
+<a class="flex items-center gap-3 px-4 py-2 rounded-r-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-r-lg text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1 font-label-caps text-label-caps border-l-4 border-transparent text-error" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="bg-surface-container-low/10 dark:bg-surface-container-low/10 backdrop-blur-md fixed top-0 right-0 w-[calc(100%-16rem)] z-50 border-b border-white/5 shadow-sm flex justify-between items-center h-16 px-8">
+<!-- Brand/Product -->
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-black text-secondary-fixed tracking-tight">Lead CRM</span>
+</div>
+<!-- Search Bar (on_left configuration typically means left of the right-side actions) -->
+<div class="flex-1 max-w-md mx-8">
+<div class="relative group focus-within:ring-2 focus-within:ring-secondary-container rounded-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant group-focus-within:text-secondary-fixed transition-colors">search</span>
+</div>
+<input class="w-full bg-black/20 border border-white/10 rounded-full py-2 pl-10 pr-4 text-on-surface-variant placeholder-on-surface-variant/50 focus:outline-none focus:bg-black/40 transition-all font-body-md text-body-md glass-panel" placeholder="Search leads, accounts, or tags..." type="text">
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-secondary-fixed transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full shadow-[0_0_8px_rgba(255,177,195,0.8)]"></span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<button class="px-4 py-1.5 border border-secondary-fixed/50 text-secondary-fixed rounded-full hover:bg-secondary-fixed/10 transition-colors font-label-caps text-label-caps flex items-center gap-2 shadow-[inset_0_0_10px_rgba(99,247,255,0.1)]">
+<span class="material-symbols-outlined text-sm">add</span> Add Lead
+            </button>
+<!-- Profile Avatar -->
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-secondary-container to-primary-container p-[1px] cursor-pointer">
+<div class="w-full h-full rounded-full bg-surface overflow-hidden">
+<img alt="Executive Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZrXdW_24FgxzcMI0n-GGLG-33OWk0NcLSL6TkkEb3ODDjNCfeXoKD9VREvKudrYrHP916o3CMwz8LQypnKgWIi9nt9SLSEfgQ4d2MhrWT4NJfh0dmmyYCqsAuddmai4oV4HK0E1YSh1fAQfAYN7eIqDcxT7bvFjfF7k2cGFhfYdhumcYaXOkRsrgNDf_SdQPwKI84qtPtM4thTZM_V4hdQ3MXG3roqomgeIqGPZaLdAcS_k4UPWfS">
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-container-margin min-h-screen relative z-10">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background">Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Real-time performance metrics and pipeline health.</p>
+</div>
+<div class="flex gap-2">
+<button class="glass-panel px-4 py-2 rounded-lg text-on-surface-variant hover:text-white transition-colors flex items-center gap-2 font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                    Last 30 Days
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Metrics Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-gutter">
+<!-- Metric 1: Total Leads -->
+<div class="glass-card rounded-xl p-card-padding relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/30 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="flex items-center gap-1 text-secondary-fixed font-data-mono text-data-mono bg-secondary-fixed/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12.5%
+                    </span>
+</div>
+<div class="relative z-10">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Total Active Leads</p>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-background">2,485</h3>
+</div>
+<!-- Mini sparkline simulation -->
+<div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-primary/10 to-transparent opacity-50"></div>
+</div>
+<!-- Metric 2: Conversion Rate -->
+<div class="glass-card rounded-xl p-card-padding relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-secondary-fixed/20 rounded-full blur-2xl group-hover:bg-secondary-fixed/30 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 bg-secondary-fixed/10 rounded-lg text-secondary-fixed">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<span class="flex items-center gap-1 text-secondary-fixed font-data-mono text-data-mono bg-secondary-fixed/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_up</span> +3.2%
+                    </span>
+</div>
+<div class="relative z-10">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Avg Conversion Rate</p>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-background">18.4%</h3>
+</div>
+</div>
+<!-- Metric 3: Pipeline Value -->
+<div class="glass-card rounded-xl p-card-padding relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-tertiary/20 rounded-full blur-2xl group-hover:bg-tertiary/30 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 bg-tertiary/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined">attach_money</span>
+</div>
+<span class="flex items-center gap-1 text-on-surface-variant font-data-mono text-data-mono bg-white/5 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_flat</span> 0.0%
+                    </span>
+</div>
+<div class="relative z-10">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Total Pipeline Value</p>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-background">$1.24M</h3>
+</div>
+</div>
+</div>
+<!-- Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-gutter">
+<!-- Doughnut Chart Area (Lead Sources) -->
+<div class="lg:col-span-4 glass-card rounded-xl p-card-padding flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-background mb-6">Lead Sources</h3>
+<div class="flex-1 flex items-center justify-center relative min-h-[200px]">
+<!-- Simulated 3D Doughnut via CSS layered borders -->
+<div class="w-40 h-40 rounded-full border-[16px] border-surface-container-high relative shadow-[0_0_30px_rgba(99,247,255,0.1)]">
+<div class="absolute inset-0 rounded-full border-[16px] border-primary" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%, 50% 100%);"></div>
+<div class="absolute inset-0 rounded-full border-[16px] border-secondary-fixed" style="clip-path: polygon(50% 50%, 0 100%, 0 0, 50% 0); transform: rotate(45deg);"></div>
+<div class="absolute inset-0 rounded-full border-[16px] border-tertiary" style="clip-path: polygon(50% 50%, 50% 0, 100% 0); transform: rotate(-45deg);"></div>
+<!-- Inner Glow/Depth -->
+<div class="absolute inset-[-16px] rounded-full shadow-[inset_0_0_20px_rgba(0,0,0,0.8)] pointer-events-none"></div>
+</div>
+<!-- Center Metric -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-background">842</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">New this week</span>
+</div>
+</div>
+<div class="mt-6 flex justify-center gap-4 font-data-mono text-data-mono">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span> Organic</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-secondary-fixed"></span> Paid Social</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary"></span> Referrals</div>
+</div>
+</div>
+<!-- Main Bar Chart (Conversion Funnel) -->
+<div class="lg:col-span-8 glass-card rounded-xl p-card-padding flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-background">Conversion Funnel Velocity</h3>
+<button class="text-secondary-fixed hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 flex items-end justify-between gap-2 mt-4 relative h-[250px]">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between z-0 pointer-events-none">
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+</div>
+<!-- Bars -->
+<div class="w-full flex justify-around items-end z-10 h-full pb-6 relative">
+<div class="w-12 md:w-16 h-[90%] bg-gradient-to-t from-primary-container/20 to-primary rounded-t-lg shadow-[0_0_15px_rgba(224,182,255,0.2)] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 px-2 py-1 rounded text-xs font-data-mono border border-white/10">10k</div>
+</div>
+<div class="w-12 md:w-16 h-[75%] bg-gradient-to-t from-primary-container/20 to-primary rounded-t-lg shadow-[0_0_15px_rgba(224,182,255,0.2)]"></div>
+<div class="w-12 md:w-16 h-[45%] bg-gradient-to-t from-secondary-fixed/20 to-secondary-fixed rounded-t-lg shadow-[0_0_15px_rgba(99,247,255,0.2)]"></div>
+<div class="w-12 md:w-16 h-[30%] bg-gradient-to-t from-secondary-fixed/20 to-secondary-fixed rounded-t-lg shadow-[0_0_15px_rgba(99,247,255,0.2)]"></div>
+<div class="w-12 md:w-16 h-[15%] bg-gradient-to-t from-tertiary/20 to-tertiary rounded-t-lg shadow-[0_0_15px_rgba(255,177,195,0.2)]"></div>
+</div>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-0 w-full flex justify-around font-label-caps text-label-caps text-on-surface-variant">
+<span>Awareness</span>
+<span>Interest</span>
+<span>Consideration</span>
+<span>Intent</span>
+<span>Purchase</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Lead Activity List -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col">
+<div class="p-card-padding border-b border-white/5 flex justify-between items-center bg-black/10">
+<h3 class="font-headline-md text-headline-md text-on-background">Recent Lead Activity</h3>
+<a class="text-secondary-fixed hover:text-white transition-colors font-label-caps text-label-caps flex items-center gap-1" href="#">
+                    View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="flex flex-col">
+<!-- Activity Item 1 -->
+<div class="flex items-center gap-4 p-4 border-b border-white/5 hover:bg-white/5 transition-colors group">
+<div class="w-2 h-10 rounded-full bg-secondary-fixed shadow-[0_0_10px_rgba(99,247,255,0.5)]"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-background"><span class="font-bold">Sarah Jenkins</span> opened proposal document.</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">TechCorp Inc. • 2 mins ago</p>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 glass-panel rounded text-on-background text-sm hover:text-secondary-fixed transition-colors">View Lead</button>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex items-center gap-4 p-4 border-b border-white/5 hover:bg-white/5 transition-colors group">
+<div class="w-2 h-10 rounded-full bg-primary shadow-[0_0_10px_rgba(224,182,255,0.5)]"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-background"><span class="font-bold">Michael Chen</span> booked a discovery call.</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Global Logistics • 15 mins ago</p>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 glass-panel rounded text-on-background text-sm hover:text-secondary-fixed transition-colors">View Lead</button>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors group">
+<div class="w-2 h-10 rounded-full bg-outline-variant"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-background">New inbound lead assigned from <span class="font-bold">Website Form</span>.</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Unknown Company • 1 hour ago</p>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 glass-panel rounded text-on-background text-sm hover:text-secondary-fixed transition-colors">View Lead</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lead CRM - Pipeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#2d3449",
+                      "inverse-primary": "#8433c4",
+                      "on-secondary-container": "#006c71",
+                      "surface-container-high": "#222a3d",
+                      "primary-fixed-dim": "#e0b6ff",
+                      "secondary-container": "#00f4fe",
+                      "surface": "#0b1326",
+                      "secondary-fixed": "#63f7ff",
+                      "on-tertiary-fixed": "#3f0019",
+                      "surface-bright": "#31394d",
+                      "on-surface": "#dae2fd",
+                      "on-tertiary-fixed-variant": "#8f0041",
+                      "error-container": "#93000a",
+                      "error": "#ffb4ab",
+                      "primary": "#e0b6ff",
+                      "surface-tint": "#e0b6ff",
+                      "surface-container-highest": "#2d3449",
+                      "tertiary-container": "#e5006d",
+                      "outline": "#998d9e",
+                      "on-secondary-fixed-variant": "#004f53",
+                      "on-error": "#690005",
+                      "on-secondary-fixed": "#002021",
+                      "inverse-surface": "#dae2fd",
+                      "surface-container-lowest": "#060e20",
+                      "on-tertiary-container": "#fffdff",
+                      "outline-variant": "#4d4353",
+                      "surface-container-low": "#131b2e",
+                      "surface-dim": "#0b1326",
+                      "on-primary": "#4c007d",
+                      "primary-container": "#9d4edd",
+                      "tertiary-fixed": "#ffd9e0",
+                      "on-surface-variant": "#d0c2d5",
+                      "on-primary-fixed-variant": "#6a0baa",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-container": "#fffdff",
+                      "inverse-on-surface": "#283044",
+                      "on-secondary": "#003739",
+                      "on-tertiary": "#66002c",
+                      "background": "#0b1326",
+                      "tertiary-fixed-dim": "#ffb1c3",
+                      "on-primary-fixed": "#2e004e",
+                      "primary-fixed": "#f2daff",
+                      "on-background": "#dae2fd",
+                      "surface-container": "#171f33",
+                      "secondary-fixed-dim": "#00dce5",
+                      "secondary": "#e6feff",
+                      "tertiary": "#ffb1c3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-gap": "12px",
+                      "container-margin": "32px",
+                      "unit": "8px",
+                      "card-padding": "20px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Ambient Background */
+        body {
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(157, 78, 221, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 244, 254, 0.1), transparent 25%);
+            background-color: theme('colors.background');
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: scale(1.02) translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(99, 247, 255, 0.3);
+            border-left: 1px solid rgba(99, 247, 255, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(157, 78, 221, 0.2);
+        }
+
+        /* Glowing Status Lines */
+        .status-glow-primary {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            background: theme('colors.primary');
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 0 10px theme('colors.primary-fixed-dim');
+        }
+
+        .status-glow-secondary {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            background: theme('colors.secondary-container');
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 0 10px theme('colors.secondary-fixed');
+        }
+
+        /* Connecting Flow Lines (SVG Container) */
+        #flow-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flow-path {
+            stroke: rgba(99, 247, 255, 0.2);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 8 8;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -100;
+            }
+        }
+        
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, theme('colors.primary'), theme('colors.secondary-fixed'));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- App Layout Container -->
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex flex-col h-full py-8 px-4 bg-surface-container/10 dark:bg-surface-container/10 backdrop-blur-xl h-screen w-64 fixed left-0 top-0 border-r border-white/10 shadow-xl shadow-primary/5 z-50">
+<!-- Header -->
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-container to-surface-variant flex items-center justify-center shadow-[0_0_15px_rgba(157,78,221,0.3)]">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Sales Command</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant/70">Lead Gen v2.0</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="mb-8 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-container font-headline-md text-[14px] font-semibold hover:shadow-[0_0_20px_rgba(157,78,221,0.4)] transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Lead
+            </button>
+<!-- Main Navigation -->
+<ul class="flex flex-col gap-2 flex-grow">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps">Leads</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-caps text-label-caps">Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 text-secondary-container font-bold border-l-4 border-secondary-fixed shadow-[inset_20px_0_40px_-20px_rgba(0,244,254,0.15)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">filter_alt</span>
+<span class="font-label-caps text-label-caps">Pipeline</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</li>
+</ul>
+<!-- Footer Navigation -->
+<ul class="flex flex-col gap-2 mt-auto pt-4 border-t border-white/5">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-caps text-label-caps">Help Center</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant opacity-70 hover:bg-white/5 hover:backdrop-blur-2xl transition-all duration-300 text-error" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps">Logout</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-64 relative min-w-0">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center h-16 px-8 bg-surface-container-low/10 dark:bg-surface-container-low/10 backdrop-blur-md fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-40 border-b border-white/5 shadow-sm">
+<!-- Branding (Mobile mostly, visible here for completeness if sidebar is hidden) -->
+<div class="md:hidden font-headline-md text-headline-md font-black text-secondary-fixed">Lead CRM</div>
+<!-- Search -->
+<div class="hidden md:flex items-center w-96 relative group focus-within:ring-2 focus-within:ring-secondary-container rounded-full">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant group-focus-within:text-secondary-fixed transition-colors">search</span>
+<input class="w-full bg-surface-container/50 border border-white/10 rounded-full py-2 pl-12 pr-4 text-on-surface focus:outline-none focus:border-secondary-container focus:bg-surface-container/80 transition-all text-[14px] placeholder-on-surface-variant/50" placeholder="Search leads, companies, or values..." type="text">
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-secondary-fixed transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary-container rounded-full shadow-[0_0_8px_rgba(229,0,109,0.8)]"></span>
+</button>
+<button class="hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">apps</span>
+</button>
+</div>
+<button class="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-variant/50 border border-white/10 text-primary hover:border-primary/50 hover:bg-surface-variant transition-all font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Add Lead
+                    </button>
+<div class="w-8 h-8 rounded-full border-2 border-secondary-fixed overflow-hidden">
+<img alt="Executive Profile" class="w-full h-full object-cover" data-alt="A macro shot of a sleek, abstract geometric glass sphere reflecting neon purple and cyan lights in a dark room. The lighting is cinematic and moody, highlighting the smooth curved surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD318AWYYoArD0QbMKx-Tai8D42uYonk5u22YoubSvmLZ2JT4DXZbd9SjrS5RnTM8z0g9XtcPz_W2Rnl0yeMGOSZgIRlFJkePSK62X8KTx_eEWd_FoQ6He4Wk-bZTrxSnDo6OMHk_RbvstEBLqeDugNmI-Oa_0wt4s0pMVnCZkmmgX5OrtVHpCTaaqY4hxm-c3DjPm52w3IlkPe-ZbCzFvD3smHcAOuXUWAUJ64jgD802TGnA8PgQya">
+</div>
+</div>
+</header>
+<!-- Canvas Area (Pipeline) -->
+<div class="flex-1 mt-16 p-container-margin overflow-auto relative scrollbar-hide">
+<!-- Canvas Header -->
+<div class="mb-8 flex justify-between items-end relative z-10">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2 tracking-tight">Visual <span class="text-gradient">Flow</span></h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Tracking 42 active opportunities across the network.</p>
+</div>
+<!-- View Toggles (Decorative) -->
+<div class="glass-panel rounded-full p-1 flex gap-1">
+<button class="px-4 py-1.5 rounded-full bg-white/10 text-on-surface font-label-caps text-label-caps shadow-sm">Flow</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors">List</button>
+</div>
+</div>
+<!-- Flow Stages Container -->
+<div class="flex gap-gutter min-w-max pb-12 relative z-10" id="pipeline-container">
+<!-- Background Connecting SVG (Javascript handles lines) -->
+<svg id="flow-canvas"></svg>
+<!-- Stage 1: Discovery -->
+<div class="w-[320px] flex flex-col gap-4 pipeline-stage">
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between border-t-2 border-t-surface-variant">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-variant shadow-[0_0_8px_theme('colors.surface-variant')]"></div>
+<h3 class="font-headline-md text-[16px] font-semibold text-on-surface">Discovery</h3>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant bg-white/5 px-2 py-1 rounded">12</span>
+</div>
+<!-- Cards -->
+<div class="flex flex-col gap-4">
+<div class="glass-card p-5 rounded-xl relative overflow-hidden group lead-node cursor-pointer">
+<div class="status-glow-primary"></div>
+<div class="pl-4">
+<div class="flex justify-between items-start mb-3">
+<div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center">
+<img class="w-6 h-6 object-contain" data-alt="A sleek, minimalist corporate logo symbol featuring an abstract stylized letter A glowing faintly in white against a dark transparent background, rendered in a modern flat 3D aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTjylebRSqTlmDcJQl8JvgGcIIvQklV657DFLfzQ_RNbIbE5qCpFrAgKEUZfY7vkQtqliE3g7q19i7aojL51JoV_6sJp6WkobVTPjw8Vdc26hNwMGIuapcTC9OqNZ1-57J7WK_14rbTE2oJcaXlrYjAGs9YCh3bBKNDF-YsRh2jBGlQjSrE0kmh7xRGQEpcT_gezorFxUioN46AngObQ5dsaREt_9Cij71zIjxctjccN5B5cUq2vpG">
+</div>
+<span class="font-data-mono text-[12px] text-primary-fixed-dim bg-primary/10 px-2 py-1 rounded">2d in stage</span>
+</div>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-1">Acme Corp Global</h4>
+<p class="font-data-mono text-data-mono text-secondary-fixed mb-4">$45,000</p>
+<div class="flex items-center justify-between mt-4 pt-4 border-t border-white/5">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant border border-surface"></div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-surface"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors text-[18px]">trending_up</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage 2: Qualified -->
+<div class="w-[320px] flex flex-col gap-4 pipeline-stage">
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between border-t-2 border-t-primary-container">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-container shadow-[0_0_8px_theme('colors.primary-container')]"></div>
+<h3 class="font-headline-md text-[16px] font-semibold text-on-surface">Qualified</h3>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant bg-white/5 px-2 py-1 rounded">8</span>
+</div>
+<!-- Cards -->
+<div class="flex flex-col gap-4">
+<div class="glass-card p-5 rounded-xl relative overflow-hidden group lead-node cursor-pointer">
+<div class="status-glow-primary"></div>
+<div class="pl-4">
+<div class="flex justify-between items-start mb-3">
+<div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center">
+<img class="w-6 h-6 object-contain" data-alt="A sleek, minimalist corporate logo symbol featuring abstract interconnected rings glowing faintly in cyan against a dark transparent background, modern tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMIlwv4j2k2_D2sOJxwrPir1-kR8PWVn0nFW4V8nATynYNjNeuJDIVKZofWy5JWebRANYr8pvg0DMW5dnykjc7DsFwy0ffdqbPngId_M2j7ABYsT0-btra_ZyyfXe3fKshK0f2xs97Azn7YzQLY5D7uNOK-mG6dNO6HtsFs-JZIvXQMjZkqXKoaCCEvNvc_kORzE02lN7fxadAZhbzSnrLgccdyVy3WzkXCWVgKdH6_Ra_m50K8rjH">
+</div>
+<span class="font-data-mono text-[12px] text-primary-fixed-dim bg-primary/10 px-2 py-1 rounded">5d in stage</span>
+</div>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-1">Nexus Technologies</h4>
+<p class="font-data-mono text-data-mono text-secondary-fixed mb-4">$120,000</p>
+<div class="flex items-center justify-between mt-4 pt-4 border-t border-white/5">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant border border-surface"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors text-[18px]">bolt</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage 3: Proposal -->
+<div class="w-[320px] flex flex-col gap-4 pipeline-stage">
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between border-t-2 border-t-secondary-container">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-container shadow-[0_0_8px_theme('colors.secondary-container')]"></div>
+<h3 class="font-headline-md text-[16px] font-semibold text-on-surface">Proposal</h3>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant bg-white/5 px-2 py-1 rounded">5</span>
+</div>
+<!-- Cards -->
+<div class="flex flex-col gap-4">
+<div class="glass-card p-5 rounded-xl relative overflow-hidden group lead-node cursor-pointer">
+<div class="status-glow-secondary"></div>
+<div class="pl-4">
+<div class="flex justify-between items-start mb-3">
+<div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center">
+<img class="w-6 h-6 object-contain" data-alt="A minimalist logo icon showing a stylized mountain peak in vibrant purple gradients, set on a dark background, evoking high-end SaaS software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp7RbXN5rAg67b-7kLZL9eOSvnsus6dBWaZYTM9KzSpHEiOyr4eWDZL2rPAhugx3yjdIzBSltwpygqpe6SCBVBQCM2D5q1RvTP18a1vVSS3p-t68ygzAbY3_huEuEgzN_AoxJzaZpwecyAnQeuT22-5Tr6Mg2I-FEUJnv2JQ6Jx73TnXc7YEUUF0o67LGnDzBlCrwy59Js7tcqWIK25LJmf-mtGfgETMrPD17-psK2KMrKTJsqamdR">
+</div>
+<span class="font-data-mono text-[12px] text-secondary-fixed bg-secondary-fixed/10 px-2 py-1 rounded">1d in stage</span>
+</div>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-1">Apex Industries</h4>
+<p class="font-data-mono text-data-mono text-secondary-fixed mb-4">$350,000</p>
+<div class="w-full bg-surface/50 h-1.5 rounded-full mb-4 overflow-hidden">
+<div class="bg-secondary-fixed h-full w-[70%] shadow-[0_0_10px_theme('colors.secondary-fixed')]"></div>
+</div>
+<div class="flex items-center justify-between mt-4 pt-4 border-t border-white/5">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant border border-surface"></div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border border-surface"></div>
+<div class="w-6 h-6 rounded-full bg-surface-container-high border border-surface"></div>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">description</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage 4: Negotiation -->
+<div class="w-[320px] flex flex-col gap-4 pipeline-stage">
+<div class="glass-panel p-4 rounded-xl flex items-center justify-between border-t-2 border-t-tertiary-container">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary-container shadow-[0_0_8px_theme('colors.tertiary-container')]"></div>
+<h3 class="font-headline-md text-[16px] font-semibold text-on-surface">Negotiation</h3>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant bg-white/5 px-2 py-1 rounded">2</span>
+</div>
+<!-- Cards -->
+<div class="flex flex-col gap-4">
+<!-- Empty State for styling variety -->
+<div class="border border-dashed border-white/10 rounded-xl p-6 flex flex-col items-center justify-center text-on-surface-variant/50 h-32">
+<span class="material-symbols-outlined mb-2 opacity-50">all_inbox</span>
+<span class="font-label-caps text-[10px]">No active leads</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Inline script for adding visual connecting lines between cards to simulate the "flow" network -->
+<script>
+        // Simple script to draw bezier curves between cards to enhance the 3D network feel
+        document.addEventListener('DOMContentLoaded', () => {
+            const svg = document.getElementById('flow-canvas');
+            if(!svg) return;
+
+            // In a real app, this would dynamically link related cards or show probability paths
+            // For this design demo, we draw a decorative path indicating flow across stages
+            const createPath = (startX, startY, endX, endY) => {
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                // Control points for smooth curve
+                const cp1x = startX + (endX - startX) / 2;
+                const cp1y = startY;
+                const cp2x = startX + (endX - startX) / 2;
+                const cp2y = endY;
+                
+                path.setAttribute('d', `M ${startX} ${startY} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${endX} ${endY}`);
+                path.classList.add('flow-path');
+                svg.appendChild(path);
+            };
+
+            // Hacky visual effect for the demo: draw a line through the middle of the columns
+            setTimeout(() => {
+                const container = document.getElementById('pipeline-container');
+                const stages = document.querySelectorAll('.pipeline-stage');
+                if(stages.length > 2) {
+                    const rect1 = stages[0].getBoundingClientRect();
+                    const rect2 = stages[1].getBoundingClientRect();
+                    const rect3 = stages[2].getBoundingClientRect();
+                    const containerRect = container.getBoundingClientRect();
+
+                    const y = 250; // approximate middle height of first cards
+
+                    // Draw connecting lines (offsets relative to SVG container)
+                    createPath(
+                        rect1.right - containerRect.left, y,
+                        rect2.left - containerRect.left, y
+                    );
+                    createPath(
+                        rect2.right - containerRect.left, y,
+                        rect3.left - containerRect.left, y
+                    );
+                }
+            }, 500); // wait for layout
+        });
+    </script>
+</body></html>
