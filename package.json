@@ -1,7 +1,7 @@
-{
-  "name": "crm-portal-root",
-  "private": true,
-  "scripts": {
-    "dev": "npm --prefix crm-app run dev"
-  }
-}
+{
+  "name": "crm-portal-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix crm-app run dev"
+  }
+}

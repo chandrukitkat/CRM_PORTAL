@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useState } from 'react'
 import MenuBar from './MenuBar'
+import AIChatBotWidget from './AIChatBotWidget'
 
 const navItems = [
   {
@@ -8,16 +9,15 @@ const navItems = [
     to: '/dashboard',
     icon: 'dashboard',
     subItems: [
-      { label: 'Overview', to: '/dashboard/overview',  },
-      { label: 'Leads', to: '/leads', },
-  { label: 'Analytics', to: '/analytics',  },
-  { label: 'Interactive', to: '/interactive-analytics',  },
-  { label: 'Pipeline', to: '/pipeline',  },
-  { label: 'Settings', to: '/settings',  },
-  { label: 'Logout', to: '/logout',  },
+      { label: 'Overview', to: '/dashboard/overview' },
+      { label: '🤖 AI Copilot', to: '/ai-copilot' },
+      { label: 'Leads', to: '/leads' },
+      { label: 'Analytics', to: '/analytics' },
+      { label: 'Interactive', to: '/interactive-analytics' },
+      { label: 'Pipeline', to: '/pipeline' },
+      { label: 'Settings', to: '/settings' },
     ],
   },
-
 ]
 
 const SidebarLink = ({ to, icon, label }) => (
@@ -37,7 +37,7 @@ const SidebarLink = ({ to, icon, label }) => (
 )
 
 function ExpandableSidebarLink({ item }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(true)
 
   return (
     <div>
@@ -65,7 +65,7 @@ function ExpandableSidebarLink({ item }) {
               to={sub.to}
               className={({ isActive }) =>
                 `px-3 py-2 rounded-md text-sm transition-colors duration-200 ${
-                  isActive ? 'text-secondary-fixed font-semibold' : 'text-on-surface-variant/80 hover:text-secondary-fixed'
+                  isActive ? 'text-secondary-fixed font-semibold bg-white/5' : 'text-on-surface-variant/80 hover:text-secondary-fixed'
                 }`
               }
             >
@@ -78,22 +78,20 @@ function ExpandableSidebarLink({ item }) {
   )
 }
 
-
-
 function Layout() {
   return (
     <div className="bg-background text-on-background min-h-screen overflow-hidden">
       <div className="bg-shape-1"></div>
       <div className="bg-shape-2"></div>
 
-      <aside className="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container/10 backdrop-blur-xl border-r border-white/10 shadow-xl shadow-primary/5 py-8 px-4 z-40">
+      <aside className="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container/10 backdrop-blur-xl border-r border-white/10 shadow-xl shadow-primary/5 py-8 px-4 z-40 overflow-y-auto">
         <div className="mb-10 px-4 flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-lg">
             <span className="material-symbols-outlined">radar</span>
           </div>
           <div>
-            <h1 className="font-headline-md text-headline-md font-bold text-primary">Sales Command</h1>
-            <p className="font-label-caps text-label-caps text-on-surface-variant opacity-70 mt-1">Lead Gen v2.0</p>
+            <h1 className="font-headline-md text-headline-md font-bold text-primary">Sky flinx</h1>
+            <p className="font-label-caps text-label-caps text-on-surface-variant opacity-70 mt-1">CRM</p>
           </div>
         </div>
 
@@ -141,13 +139,10 @@ function Layout() {
             <span className="material-symbols-outlined">notifications</span>
             <span className="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full shadow-[0_0_8px_rgba(255,177,195,0.8)]"></span>
           </button>
-          <button className="text-on-surface-variant hover:text-secondary-fixed transition-colors">
-            <span className="material-symbols-outlined">apps</span>
-          </button>
-          <button className="px-4 py-1.5 border border-secondary-fixed/50 text-secondary-fixed rounded-full hover:bg-secondary-fixed/10 transition-colors font-label-caps text-label-caps flex items-center gap-2 shadow-[inset_0_0_10px_rgba(99,247,255,0.1)]">
-            <span className="material-symbols-outlined text-sm">add</span>
-            Add Lead
-          </button>
+          <Link to="/ai-copilot" className="px-3 py-1.5 rounded-full bg-gradient-to-r from-purple-600/30 to-cyan-500/30 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-500/20 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-md">
+            <span className="material-symbols-outlined text-sm">auto_awesome</span>
+            AI Copilot
+          </Link>
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-secondary-container to-primary-container p-[1px] cursor-pointer">
             <div className="w-full h-full rounded-full bg-surface overflow-hidden">
               <img
@@ -165,8 +160,11 @@ function Layout() {
       <main className="md:ml-64 pt-24 px-4 md:px-container-margin pb-12 min-h-screen relative z-10">
         <Outlet />
       </main>
+
+      {/* Persistent Floating AI Chatbot Widget */}
+      <AIChatBotWidget />
     </div>
   )
 }
 
-export default Layout;
+export default Layout
